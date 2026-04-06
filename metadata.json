@@ -1,0 +1,5 @@
+{
+  "name": "SpaceDebrisEnv: Autonomous Satellite De-orbiting",
+  "description": "A reinforcement learning environment for autonomous satellite de-orbiting and space debris mitigation, compatible with the OpenEnv specification.",
+  "requestFramePermissions": []
+}

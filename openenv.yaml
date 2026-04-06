@@ -1,0 +1,61 @@
+name: SpaceDebrisEnv
+version: 1.0.0
+description: Autonomous satellite de-orbiting and space debris mitigation environment.
+author: AI Studio Build
+license: MIT
+tags:
+  - openenv
+  - reinforcement-learning
+  - space-debris
+  - orbital-mechanics
+
+tasks:
+  - id: task_1
+    name: Basic De-orbit
+    description: Reach altitude < 20 safely with low debris.
+    difficulty: easy
+  - id: task_2
+    name: Collision Avoidance
+    description: Avoid moving debris while de-orbiting.
+    difficulty: medium
+  - id: task_3
+    name: Dense Debris
+    description: Navigate dense debris fields with limited fuel.
+    difficulty: hard
+
+observation_space:
+  type: object
+  properties:
+    satellite_position:
+      type: object
+      properties:
+        x: number
+        y: number
+        z: number
+    satellite_velocity:
+      type: object
+      properties:
+        x: number
+        y: number
+        z: number
+    fuel_remaining: number
+    nearest_debris_distance: number
+    altitude: number
+    collision_risk_score: number
+
+action_space:
+  type: object
+  properties:
+    thrust:
+      type: number
+      minimum: 0
+      maximum: 1
+    direction:
+      type: object
+      properties:
+        x: number
+        y: number
+        z: number
+    action_type:
+      type: string
+      enum: [adjust_orbit, deorbit, idle]
